@@ -1,0 +1,18 @@
+
+import { Session } from "@supabase/supabase-js";
+
+export interface AppUser {
+  id: string;
+  email: string;
+  fullName: string;
+  role: "Subscriber" | "Admin";
+}
+
+export interface AuthContextType {
+  user: AppUser | null;
+  session: Session | null;
+  loading: boolean;
+  login: (email: string, password: string) => Promise<AppUser>;
+  register: (email: string, password: string) => Promise<boolean>;
+  logout: () => Promise<void>;
+}
