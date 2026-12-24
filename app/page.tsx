@@ -627,8 +627,7 @@ export default function HomePage() {
 
           <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-7 text-xs text-gray-500 sm:flex-row">
             <p>
-              © {new Date().getFullYear()} ContentFlow. All rights reserved.
-            </p>
+              © 2026 ContentFlow. All rights reserved.
             <p>Designed for a better content workflow.</p>
           </div>
         </div>
