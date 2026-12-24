@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -131,32 +130,32 @@ const recentContent = [
 export default function HomePage() {
   return (
     <main
-      className="min-h-screen overflow-hidden bg-[#10110F] text-[#F5F5F0]"
+      className="min-h-screen overflow-hidden bg-white text-[#111111]"
       style={{ fontFamily: 'Aptos, "Segoe UI", sans-serif' }}
     >
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#10110F]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-black/[0.07] bg-white/95 backdrop-blur-xl">
         <nav
           aria-label="Main navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10"
         >
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8F36A] text-[#151710]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8F36A] text-[#111111]">
               <Command size={20} strokeWidth={2.5} />
             </span>
             <span className="text-xl font-bold tracking-tight">
-              ContentFlow<span className="text-[#D8F36A]">.</span>
+              ContentFlow<span className="text-[#536B00]">.</span>
             </span>
           </Link>
 
-          <div className="hidden items-center gap-9 text-sm font-medium text-gray-400 md:flex">
-            <a href="#features" className="transition hover:text-[#D8F36A]">
+          <div className="hidden items-center gap-9 text-sm font-medium text-gray-500 md:flex">
+            <a href="#features" className="transition hover:text-[#536B00]">
               Features
             </a>
-            <a href="#workflow" className="transition hover:text-[#D8F36A]">
+            <a href="#workflow" className="transition hover:text-[#536B00]">
               How it works
             </a>
-            <a href="#about" className="transition hover:text-[#D8F36A]">
+            <a href="#about" className="transition hover:text-[#536B00]">
               About
             </a>
           </div>
@@ -164,14 +163,14 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="hidden px-4 py-2.5 text-sm font-semibold text-gray-400 transition hover:text-white sm:block"
+              className="hidden px-4 py-2.5 text-sm font-semibold text-gray-500 transition hover:text-[#111111] sm:block"
             >
               Sign in
             </Link>
 
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#D8F36A] px-5 py-3 text-sm font-bold text-[#151710] transition hover:bg-[#E5FA94]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#D8F36A] px-5 py-3 text-sm font-bold text-[#111111] transition hover:bg-[#E5FA94]"
             >
               Get started
               <ArrowRight size={16} />
@@ -185,7 +184,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-96 w-96 -translate-x-1/2 rounded-full bg-[#D8F36A]/10 blur-[130px]" />
 
         <div className="relative mx-auto max-w-7xl text-center">
-          <div className="mx-auto mb-8 flex w-fit items-center gap-2 rounded-full border border-[#D8F36A]/20 bg-[#D8F36A]/[0.06] px-4 py-2 text-xs font-semibold text-[#D8F36A]">
+          <div className="mx-auto mb-8 flex w-fit items-center gap-2 rounded-full border border-[#D8F36A]/20 bg-[#D8F36A]/[0.06] px-4 py-2 text-xs font-semibold text-[#536B00]">
             <Sparkles size={14} />
             Intelligent content. Simplified.
             <ArrowRight size={13} />
@@ -194,12 +193,12 @@ export default function HomePage() {
           <h1 className="mx-auto max-w-5xl text-5xl font-bold leading-[1.08] tracking-[-0.055em] sm:text-6xl lg:text-[76px]">
             Create better content.
             <br />
-            <span className="text-[#D8F36A]">
+            <span className="text-[#536B00]">
               Build a stronger brand.
             </span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-gray-500 sm:text-lg">
             From the first idea to your finished content, ContentFlow helps
             you create with AI, maintain your brand voice and manage your
             entire content workflow in one place.
@@ -208,7 +207,7 @@ export default function HomePage() {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/register"
-              className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#D8F36A] px-8 py-4 text-sm font-bold text-[#151710] shadow-lg shadow-[#D8F36A]/10 transition hover:-translate-y-0.5 hover:bg-[#E5FA94] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#D8F36A] px-8 py-4 text-sm font-bold text-[#111111] shadow-lg shadow-[#D8F36A]/10 transition hover:-translate-y-0.5 hover:bg-[#E5FA94] sm:w-auto"
             >
               Start creating
               <ArrowRight size={17} />
@@ -216,7 +215,7 @@ export default function HomePage() {
 
             <a
               href="#features"
-              className="inline-flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-8 py-4 text-sm font-semibold text-gray-300 transition hover:border-[#D8F36A]/40 hover:bg-white/[0.06] sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-xl border border-black/10 bg-black/[0.02] px-8 py-4 text-sm font-semibold text-gray-700 transition hover:border-[#D8F36A]/40 hover:bg-black/[0.04] sm:w-auto"
             >
               Explore features
             </a>
@@ -224,15 +223,15 @@ export default function HomePage() {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-medium text-gray-500">
             <span className="flex items-center gap-2">
-              <Check size={14} className="text-[#D8F36A]" />
+              <Check size={14} className="text-[#536B00]" />
               AI-powered creation
             </span>
             <span className="flex items-center gap-2">
-              <Check size={14} className="text-[#D8F36A]" />
+              <Check size={14} className="text-[#536B00]" />
               Organised workspace
             </span>
             <span className="flex items-center gap-2">
-              <Check size={14} className="text-[#D8F36A]" />
+              <Check size={14} className="text-[#536B00]" />
               Consistent brand voice
             </span>
           </div>
@@ -241,29 +240,27 @@ export default function HomePage() {
           <div className="relative mx-auto mt-16 max-w-6xl">
             <div className="absolute -inset-4 -z-10 rounded-[32px] bg-[#D8F36A]/[0.07] blur-2xl" />
 
-            <div className="rounded-2xl border border-white/10 bg-[#191B17] p-2 shadow-[0_30px_100px_-35px_rgba(0,0,0,0.8)] sm:rounded-3xl sm:p-4">
-              <div className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#141512] sm:rounded-2xl">
-
+            <div className="rounded-2xl border border-black/10 bg-white p-2 shadow-[0_25px_80px_-35px_rgba(0,0,0,0.18)] sm:rounded-3xl sm:p-4">
+              <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-[#FCFCFA] sm:rounded-2xl">
                 {/* Preview Header */}
-                <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4 sm:px-7">
+                <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-4 sm:px-7">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D8F36A] text-[#151710]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D8F36A] text-[#111111]">
                       <Command size={15} />
                     </span>
                     <span className="text-sm font-bold">
-                      ContentFlow<span className="text-[#D8F36A]">.</span>
+                      ContentFlow<span className="text-[#536B00]">.</span>
                     </span>
                   </div>
 
-                  <span className="rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 text-[10px] font-medium text-gray-500">
+                  <span className="rounded-full border border-black/[0.08] bg-black/[0.02] px-3 py-1.5 text-[10px] font-medium text-gray-500">
                     Workspace preview
                   </span>
                 </div>
 
                 <div className="grid min-h-[430px] md:grid-cols-[210px_1fr]">
-
                   {/* Sidebar */}
-                  <aside className="hidden border-r border-white/[0.07] bg-[#191B17] p-5 text-left md:block">
+                  <aside className="hidden border-r border-black/[0.08] bg-white p-5 text-left md:block">
                     <p className="mb-5 text-[10px] font-bold tracking-[0.15em] text-gray-500">
                       WORKSPACE
                     </p>
@@ -283,7 +280,7 @@ export default function HomePage() {
                             key={item.name}
                             className={`flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium ${
                               index === 0
-                                ? "bg-[#D8F36A]/10 text-[#D8F36A]"
+                                ? "bg-[#D8F36A]/10 text-[#536B00]"
                                 : "text-gray-500"
                             }`}
                           >
@@ -295,8 +292,8 @@ export default function HomePage() {
                     </div>
 
                     <div className="mt-12 rounded-xl border border-[#D8F36A]/15 bg-[#D8F36A]/[0.05] p-4">
-                      <Sparkles size={18} className="text-[#D8F36A]" />
-                      <p className="mt-3 text-xs font-semibold text-gray-200">
+                      <Sparkles size={18} className="text-[#536B00]" />
+                      <p className="mt-3 text-xs font-semibold text-gray-800">
                         Your creative space
                       </p>
                       <p className="mt-2 text-[10px] leading-5 text-gray-500">
@@ -317,7 +314,7 @@ export default function HomePage() {
                         </p>
                       </div>
 
-                      <span className="inline-flex items-center gap-2 rounded-lg bg-[#D8F36A] px-3 py-2.5 text-xs font-bold text-[#151710]">
+                      <span className="inline-flex items-center gap-2 rounded-lg bg-[#D8F36A] px-3 py-2.5 text-xs font-bold text-[#111111]">
                         <Plus size={14} />
                         Create
                       </span>
@@ -332,12 +329,12 @@ export default function HomePage() {
                       ].map(([label, value]) => (
                         <div
                           key={label}
-                          className="rounded-xl border border-white/[0.07] bg-[#191B17] p-3 sm:p-5"
+                          className="rounded-xl border border-black/[0.08] bg-white p-3 sm:p-5"
                         >
                           <p className="text-[10px] text-gray-500 sm:text-xs">
                             {label}
                           </p>
-                          <p className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                          <p className="mt-2 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
                             {value}
                           </p>
                         </div>
@@ -345,10 +342,10 @@ export default function HomePage() {
                     </div>
 
                     {/* Recent Content */}
-                    <div className="mt-6 rounded-xl border border-white/[0.07] bg-[#191B17]">
-                      <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-4 sm:px-5">
+                    <div className="mt-6 rounded-xl border border-black/[0.08] bg-white">
+                      <div className="flex items-center justify-between border-b border-black/[0.08] px-4 py-4 sm:px-5">
                         <div>
-                          <p className="text-sm font-bold text-white">
+                          <p className="text-sm font-bold text-[#111111]">
                             Recent content
                           </p>
                           <p className="mt-1 text-[10px] text-gray-500">
@@ -358,18 +355,18 @@ export default function HomePage() {
                         <MoreHorizontal size={19} className="text-gray-500" />
                       </div>
 
-                      <div className="divide-y divide-white/[0.06] px-4 sm:px-5">
+                      <div className="divide-y divide-black/[0.06] px-4 sm:px-5">
                         {recentContent.map((item) => (
                           <div
                             key={item.title}
                             className="flex items-center justify-between gap-3 py-4"
                           >
                             <div className="flex min-w-0 items-center gap-3">
-                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D8F36A]/10 text-[#D8F36A]">
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D8F36A]/10 text-[#536B00]">
                                 <FileText size={16} />
                               </span>
                               <div className="min-w-0">
-                                <p className="truncate text-xs font-semibold text-gray-200">
+                                <p className="truncate text-xs font-semibold text-gray-800">
                                   {item.title}
                                 </p>
                                 <p className="mt-1 text-[10px] text-gray-500">
@@ -381,8 +378,8 @@ export default function HomePage() {
                             <span
                               className={`shrink-0 rounded-full px-2.5 py-1 text-[9px] font-semibold ${
                                 item.status === "Published"
-                                  ? "bg-[#D8F36A]/10 text-[#D8F36A]"
-                                  : "bg-white/[0.06] text-gray-400"
+                                  ? "bg-[#D8F36A]/10 text-[#536B00]"
+                                  : "bg-black/[0.04] text-gray-500"
                               }`}
                             >
                               {item.status}
@@ -393,7 +390,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="mt-5 flex items-center gap-2 text-[10px] text-gray-500">
-                      <CircleCheck size={13} className="text-[#D8F36A]" />
+                      <CircleCheck size={13} className="text-[#536B00]" />
                       Your content workspace, organised in one place.
                     </div>
                   </div>
@@ -401,7 +398,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <p className="mt-5 text-center text-[11px] font-medium text-gray-600">
+            <p className="mt-5 text-center text-[11px] font-medium text-gray-500">
               A look inside your ContentFlow workspace
             </p>
           </div>
@@ -411,11 +408,11 @@ export default function HomePage() {
       {/* Features */}
       <section
         id="features"
-        className="border-y border-white/[0.06] bg-[#151613] px-6 py-24 lg:px-10 lg:py-28"
+        className="border-y border-black/[0.07] bg-[#F8F8F6] px-6 py-24 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#D8F36A]">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#536B00]">
               <span className="h-2 w-2 rounded-full bg-[#D8F36A]" />
               Everything in one place
             </span>
@@ -428,7 +425,7 @@ export default function HomePage() {
               </span>
             </h2>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-gray-400">
+            <p className="mt-6 max-w-xl text-base leading-8 text-gray-500">
               Creating content is only one part of the process. ContentFlow
               brings creation, brand direction and organisation together
               to help you work smarter.
@@ -442,13 +439,13 @@ export default function HomePage() {
               return (
                 <article
                   key={feature.title}
-                  className="group rounded-2xl border border-white/[0.07] bg-[#1A1C18] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#D8F36A]/30 hover:shadow-xl hover:shadow-[#D8F36A]/[0.04]"
+                  className="group rounded-2xl border border-black/[0.08] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#D8F36A]/30 hover:shadow-xl hover:shadow-[#D8F36A]/[0.04]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D8F36A]/10 text-[#D8F36A] transition group-hover:bg-[#D8F36A] group-hover:text-[#151710]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D8F36A]/10 text-[#536B00] transition group-hover:bg-[#D8F36A] group-hover:text-[#111111]">
                       <Icon size={23} strokeWidth={1.7} />
                     </span>
-                    <span className="text-xs font-semibold text-gray-600">
+                    <span className="text-xs font-semibold text-gray-500">
                       {feature.number}
                     </span>
                   </div>
@@ -457,7 +454,7 @@ export default function HomePage() {
                     {feature.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-gray-400">
+                  <p className="mt-3 text-sm leading-7 text-gray-500">
                     {feature.description}
                   </p>
                 </article>
@@ -470,11 +467,11 @@ export default function HomePage() {
       {/* Workflow */}
       <section
         id="workflow"
-        className="bg-[#10110F] px-6 py-24 lg:px-10 lg:py-32"
+        className="bg-white px-6 py-24 lg:px-10 lg:py-32"
       >
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:items-center">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#D8F36A]">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#536B00]">
               <span className="h-2 w-2 rounded-full bg-[#D8F36A]" />
               A better workflow
             </span>
@@ -483,14 +480,14 @@ export default function HomePage() {
               From scattered ideas to a consistent content strategy.
             </h2>
 
-            <p className="mt-6 max-w-lg text-base leading-8 text-gray-400">
+            <p className="mt-6 max-w-lg text-base leading-8 text-gray-500">
               Stop switching between disconnected tools. Give your ideas,
               brand identity and content operations a single organised home.
             </p>
 
             <Link
               href="/register"
-              className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#D8F36A] px-6 py-4 text-sm font-bold text-[#151710] transition hover:bg-[#E5FA94]"
+              className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#D8F36A] px-6 py-4 text-sm font-bold text-[#111111] transition hover:bg-[#E5FA94]"
             >
               Build your workspace
               <ArrowRight size={16} />
@@ -501,14 +498,14 @@ export default function HomePage() {
             {workflow.map((item, index) => (
               <div
                 key={item.number}
-                className="group flex gap-6 border-b border-white/[0.07] py-7 first:pt-0 last:border-0"
+                className="group flex gap-6 border-b border-black/[0.08] py-7 first:pt-0 last:border-0"
               >
                 <div className="flex shrink-0 flex-col items-center">
                   <span
                     className={`flex h-11 w-11 items-center justify-center rounded-xl text-sm font-bold transition ${
                       index === 0
-                        ? "bg-[#D8F36A] text-[#151710]"
-                        : "bg-[#1D1F1A] text-gray-400 group-hover:bg-[#D8F36A]/10 group-hover:text-[#D8F36A]"
+                        ? "bg-[#D8F36A] text-[#111111]"
+                        : "bg-[#F3F4EF] text-gray-500 group-hover:bg-[#D8F36A]/10 group-hover:text-[#536B00]"
                     }`}
                   >
                     {item.number}
@@ -519,7 +516,7 @@ export default function HomePage() {
                   <h3 className="text-base font-bold tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="mt-2 max-w-md text-sm leading-7 text-gray-400">
+                  <p className="mt-2 max-w-md text-sm leading-7 text-gray-500">
                     {item.description}
                   </p>
                 </div>
@@ -531,16 +528,16 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="px-6 pb-24 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#D8F36A]/15 bg-[#191B16] px-7 py-20 text-center sm:px-14 sm:py-24">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#D8F36A]/15 bg-[#F8F8F6] px-7 py-20 text-center sm:px-14 sm:py-24">
           <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#D8F36A]/10 blur-[100px]" />
           <div className="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-[#D8F36A]/[0.07] blur-[100px]" />
 
           <div className="relative">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D8F36A] text-[#151710]">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D8F36A] text-[#111111]">
               <Sparkles size={23} />
             </span>
 
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#D8F36A]">
+            <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#536B00]">
               Your ideas deserve better
             </p>
 
@@ -548,7 +545,7 @@ export default function HomePage() {
               Make every piece of content count.
             </h2>
 
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-gray-400 sm:text-base">
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-gray-500 sm:text-base">
               Bring your content creation, brand strategy and organisation
               together. Start building a more consistent content workflow
               with ContentFlow.
@@ -556,7 +553,7 @@ export default function HomePage() {
 
             <Link
               href="/register"
-              className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#D8F36A] px-7 py-4 text-sm font-bold text-[#151710] transition hover:-translate-y-0.5 hover:bg-[#E5FA94]"
+              className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#D8F36A] px-7 py-4 text-sm font-bold text-[#111111] transition hover:-translate-y-0.5 hover:bg-[#E5FA94]"
             >
               Get started today
               <ArrowRight size={17} />
@@ -568,21 +565,21 @@ export default function HomePage() {
       {/* Footer */}
       <footer
         id="about"
-        className="border-t border-white/[0.06] bg-[#151613] px-6 py-12 lg:px-10"
+        className="border-t border-black/[0.07] bg-[#F8F8F6] px-6 py-12 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-10 md:flex-row">
             <div className="max-w-sm">
               <Link href="/" className="flex w-fit items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8F36A] text-[#151710]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8F36A] text-[#111111]">
                   <Command size={19} />
                 </span>
                 <span className="text-xl font-bold tracking-tight">
-                  ContentFlow<span className="text-[#D8F36A]">.</span>
+                  ContentFlow<span className="text-[#536B00]">.</span>
                 </span>
               </Link>
 
-              <p className="mt-5 text-sm leading-7 text-gray-400">
+              <p className="mt-5 text-sm leading-7 text-gray-500">
                 A smarter workspace for AI-powered content creation,
                 brand intelligence and content management.
               </p>
@@ -592,17 +589,17 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
                 Explore
               </p>
-              <div className="mt-5 flex flex-col gap-4 text-sm text-gray-400">
-                <a href="#features" className="transition hover:text-[#D8F36A]">
+              <div className="mt-5 flex flex-col gap-4 text-sm text-gray-500">
+                <a href="#features" className="transition hover:text-[#536B00]">
                   Features
                 </a>
-                <a href="#workflow" className="transition hover:text-[#D8F36A]">
+                <a href="#workflow" className="transition hover:text-[#536B00]">
                   How it works
                 </a>
-                <Link href="/login" className="transition hover:text-[#D8F36A]">
+                <Link href="/login" className="transition hover:text-[#536B00]">
                   Sign in
                 </Link>
-                <Link href="/register" className="transition hover:text-[#D8F36A]">
+                <Link href="/register" className="transition hover:text-[#536B00]">
                   Create account
                 </Link>
               </div>
@@ -612,12 +609,12 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
                 Get started
               </p>
-              <p className="mt-5 max-w-xs text-sm leading-7 text-gray-400">
+              <p className="mt-5 max-w-xs text-sm leading-7 text-gray-500">
                 Bring your creative process into one organised workspace.
               </p>
               <Link
                 href="/register"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#D8F36A] transition hover:text-white"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#536B00] transition hover:text-[#111111]"
               >
                 Start creating
                 <ArrowRight size={15} />
@@ -625,10 +622,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-7 text-xs text-gray-500 sm:flex-row">
-            <p>
-              © {new Date().getFullYear()} ContentFlow. All rights reserved.
-            </p>
+          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-black/[0.08] pt-7 text-xs text-gray-500 sm:flex-row">
+            <p>© 2026 ContentFlow. All rights reserved.</p>
             <p>Designed for a better content workflow.</p>
           </div>
         </div>
