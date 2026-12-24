@@ -25,6 +25,11 @@ export default function LoginPage() {
     try {
       const appUser = await login(email, password);
 
+      if (!appUser) {
+        setError("Unable to retrieve your user profile. Please try again.");
+        return;
+      }
+
       if (appUser.role === "Admin") {
         router.replace("/admin/dashboard");
       } else {
@@ -54,7 +59,9 @@ export default function LoginPage() {
 
       <form onSubmit={handleLogin} className="space-y-5">
         <div>
-          <label className="mb-2 block text-sm font-medium">Email address</label>
+          <label className="mb-2 block text-sm font-medium">
+            Email address
+          </label>
           <input
             type="email"
             required
@@ -68,7 +75,10 @@ export default function LoginPage() {
         <div>
           <div className="mb-2 flex justify-between">
             <label className="text-sm font-medium">Password</label>
-            <Link href="/forgot-password" className="text-sm text-gray-500 hover:text-black">
+            <Link
+              href="/forgot-password"
+              className="text-sm text-gray-500 hover:text-black"
+            >
               Forgot password?
             </Link>
           </div>
