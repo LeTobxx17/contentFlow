@@ -10,14 +10,16 @@ import {
   ReactNode,
 } from "react";
 
-import { Session } from "@supabase/supabase-js";
+import {
+  Session,
+  User,
+} from "@supabase/supabase-js";
 
 import { createClient } from "@/lib/supabase/client";
 
 import {
   loginUser,
   registerUser,
-  getCurrentUser,
   logoutUser,
 } from "@/services/authService";
 
@@ -25,10 +27,25 @@ import { AppUser, AuthContextType } from "@/types/auth";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Temporary frontend profile using Supabase data.
+// The backend can supply the actual role and profile later.
+const createAppUser = (supabaseUser: User): AppUser => {
+  return {
+    id: supabaseUser.id,
+    email: supabaseUser.email ?? "",
+    fullName:
+      supabaseUser.user_metadata?.full_name ||
+      supabaseUser.user_metadata?.name ||
+      supabaseUser.email?.split("@")[0] ||
+      "User",
+    role: "Subscriber",
+  };
+};
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState(true);
 
   const supabase = useMemo(() => createClient(), []);
 
@@ -39,20 +56,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const { data, error } = await supabase.auth.getSession();
 
-        if (error) {
-          throw error;
-        }
+        if (error) throw error;
 
         if (!mounted) return;
 
         setSession(data.session);
 
-        if (data.session) {
-          const appUser: AppUser | null = await getCurrentUser();
-
-          if (mounted) {
-            setUser(appUser);
-          }
+        if (data.session?.user) {
+          setUser(createAppUser(data.session.user));
+        } else {
+          setUser(null);
         }
       } catch (error) {
         console.error("Authentication initialization failed:", error);
@@ -77,7 +90,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setSession(newSession);
 
-      if (event === "SIGNED_OUT") {
+      if (newSession?.user) {
+        setUser(createAppUser(newSession.user));
+      } else {
         setUser(null);
       }
     });
@@ -94,10 +109,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   ) => {
     const data = await loginUser(email, password);
 
+    if (!data.user || !data.session) {
+      return null;
+    }
+
+    const appUser = createAppUser(data.user);
+
     setSession(data.session);
-
-    const appUser: AppUser | null = await getCurrentUser();
-
     setUser(appUser);
 
     return appUser;
@@ -109,14 +127,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   ) => {
     const data = await registerUser(email, password);
 
-    if (!data.session) {
+    if (!data.session || !data.user) {
       return true;
     }
 
+    const appUser = createAppUser(data.user);
+
     setSession(data.session);
-
-    const appUser: AppUser | null = await getCurrentUser();
-
     setUser(appUser);
 
     return false;
