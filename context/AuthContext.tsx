@@ -28,7 +28,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const supabase = useMemo(() => createClient(), []);
 
@@ -39,14 +39,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const { data, error } = await supabase.auth.getSession();
 
-        if (error) throw error;
+        if (error) {
+          throw error;
+        }
 
         if (!mounted) return;
 
         setSession(data.session);
 
         if (data.session) {
-          const appUser = await getCurrentUser();
+          const appUser: AppUser | null = await getCurrentUser();
 
           if (mounted) {
             setUser(appUser);
@@ -57,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (mounted) {
           setUser(null);
+          setSession(null);
         }
       } finally {
         if (mounted) {
@@ -85,19 +88,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [supabase]);
 
-  const login = async (email: string, password: string) => {
+  const login: AuthContextType["login"] = async (
+    email,
+    password
+  ) => {
     const data = await loginUser(email, password);
 
     setSession(data.session);
 
-    const appUser = await getCurrentUser();
+    const appUser: AppUser | null = await getCurrentUser();
 
     setUser(appUser);
 
     return appUser;
   };
 
-  const register = async (email: string, password: string) => {
+  const register: AuthContextType["register"] = async (
+    email,
+    password
+  ) => {
     const data = await registerUser(email, password);
 
     if (!data.session) {
@@ -106,37 +115,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setSession(data.session);
 
-    const appUser = await getCurrentUser();
+    const appUser: AppUser | null = await getCurrentUser();
 
     setUser(appUser);
 
     return false;
   };
 
-  const logout = async () => {
+  const logout: AuthContextType["logout"] = async () => {
     await logoutUser();
 
     setUser(null);
     setSession(null);
   };
 
+  const contextValue: AuthContextType = {
+    user,
+    session,
+    loading,
+    login,
+    register,
+    logout,
+  };
+
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        session,
-        loading,
-        login,
-        register,
-        logout,
-      }}
-    >
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );
 }
 
-export function useAuth() {
+export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
 
   if (!context) {
