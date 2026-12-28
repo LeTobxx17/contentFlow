@@ -6,62 +6,26 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   ReactNode,
 } from "react";
 
-import {
-  Session,
-  User,
-} from "@supabase/supabase-js";
+import { Session } from "@supabase/supabase-js";
 
 import { createClient } from "@/lib/supabase/client";
 
 import {
   loginUser,
   registerUser,
+  getCurrentUser,
+  updateUserProfile,
   logoutUser,
 } from "@/services/authService";
 
 import { AppUser, AuthContextType } from "@/types/auth";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// Retrieve the actual user profile and role from Supabase
-const createAppUser = async (
-  supabaseUser: User
-): Promise<AppUser> => {
-  const supabase = createClient();
-
-  const { data: profile, error } = await supabase
-    .from("AppUsers")
-    .select("Id, Email, FullName, Role")
-    .eq("Id", supabaseUser.id)
-    .single();
-
-  if (error || !profile) {
-    throw new Error(
-      error?.message || "User profile could not be found."
-    );
-  }
-
-  const roleValue = Number(profile.Role);
-
-  if (roleValue !== 1 && roleValue !== 2) {
-    throw new Error("Invalid user role.");
-  }
-
-  return {
-    id: supabaseUser.id,
-    email: profile.Email || supabaseUser.email || "",
-    fullName:
-      profile.FullName ||
-      supabaseUser.user_metadata?.full_name ||
-      supabaseUser.email?.split("@")[0] ||
-      "User",
-    role: roleValue === 2 ? "Admin" : "Subscriber",
-  };
-};
 
 export function AuthProvider({
   children,
@@ -74,8 +38,43 @@ export function AuthProvider({
 
   const supabase = useMemo(() => createClient(), []);
 
+  const mountedRef = useRef(false);
+  const requestIdRef = useRef(0);
+
+  // LOAD USER PROFILE
+
+  const loadUserProfile = async (): Promise<AppUser | null> => {
+    const requestId = ++requestIdRef.current;
+
+    try {
+      const appUser = await getCurrentUser();
+
+      if (
+        mountedRef.current &&
+        requestId === requestIdRef.current
+      ) {
+        setUser(appUser);
+      }
+
+      return appUser;
+    } catch (error) {
+      if (
+        mountedRef.current &&
+        requestId === requestIdRef.current
+      ) {
+        setUser(null);
+      }
+
+      throw error;
+    }
+  };
+
+  // INITIALIZE AUTHENTICATION
+
   useEffect(() => {
-    let mounted = true;
+    mountedRef.current = true;
+
+    let initialized = false;
 
     const initializeAuth = async () => {
       try {
@@ -83,64 +82,66 @@ export function AuthProvider({
 
         if (error) throw error;
 
-        if (!mounted) return;
+        if (!mountedRef.current) return;
 
         setSession(data.session);
 
-        if (data.session?.user) {
-          const appUser = await createAppUser(data.session.user);
-
-          if (mounted) {
-            setUser(appUser);
-          }
+        if (data.session) {
+          await loadUserProfile();
         } else {
           setUser(null);
         }
       } catch (error) {
-        console.error("Authentication initialization failed:", error);
-
-        if (mounted) {
+        if (mountedRef.current) {
           setUser(null);
-          setSession(null);
         }
       } finally {
-        if (mounted) {
+        initialized = true;
+
+        if (mountedRef.current) {
           setLoading(false);
         }
       }
     };
 
-    initializeAuth();
+    // LISTEN TO SUPABASE AUTH CHANGES
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, newSession) => {
-      if (!mounted) return;
+      if (!mountedRef.current) return;
 
       setSession(newSession);
 
-      if (!newSession?.user) {
+      if (event === "SIGNED_OUT" || !newSession) {
+        requestIdRef.current++;
         setUser(null);
         return;
       }
 
-      // Retrieve profile outside the auth callback.
-      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-        void createAppUser(newSession.user)
-          .then((appUser) => {
-            if (mounted) setUser(appUser);
-          })
-          .catch((error) => {
-            console.error("Profile loading failed:", error);
-          });
+      if (event === "SIGNED_IN" && initialized) {
+        // Run after the Supabase callback has completed.
+        queueMicrotask(() => {
+          if (mountedRef.current) {
+            void loadUserProfile().catch(() => {
+              // Profile errors are handled by loadUserProfile.
+            });
+          }
+        });
       }
     });
 
+    void initializeAuth();
+
     return () => {
-      mounted = false;
+      mountedRef.current = false;
+      requestIdRef.current++;
+
       subscription.unsubscribe();
     };
   }, [supabase]);
+
+  // LOGIN
 
   const login: AuthContextType["login"] = async (
     email,
@@ -152,13 +153,18 @@ export function AuthProvider({
       return null;
     }
 
-    const appUser = await createAppUser(data.user);
-
     setSession(data.session);
-    setUser(appUser);
+
+    const appUser = await loadUserProfile();
+
+    if (!appUser) {
+      throw new Error("Unable to retrieve your user profile.");
+    }
 
     return appUser;
   };
+
+  // REGISTER
 
   const register: AuthContextType["register"] = async (
     email,
@@ -167,22 +173,43 @@ export function AuthProvider({
     const data = await registerUser(email, password);
 
     if (!data.session || !data.user) {
+      // Email confirmation is required.
       return true;
     }
 
-    const appUser = await createAppUser(data.user);
-
     setSession(data.session);
-    setUser(appUser);
+
+    const appUser = await loadUserProfile();
+
+    if (!appUser) {
+      throw new Error("Unable to create your user profile.");
+    }
 
     return false;
   };
 
-  const logout: AuthContextType["logout"] = async () => {
-    await logoutUser();
+  // UPDATE PROFILE
 
-    setUser(null);
-    setSession(null);
+  const updateProfile: AuthContextType["updateProfile"] = async (
+    fullName
+  ) => {
+    const updatedUser = await updateUserProfile(fullName);
+
+    setUser(updatedUser);
+
+    return updatedUser;
+  };
+
+  // LOGOUT
+
+  const logout: AuthContextType["logout"] = async () => {
+    try {
+      await logoutUser();
+    } finally {
+      requestIdRef.current++;
+      setUser(null);
+      setSession(null);
+    }
   };
 
   const contextValue: AuthContextType = {
@@ -191,6 +218,7 @@ export function AuthProvider({
     loading,
     login,
     register,
+    updateProfile,
     logout,
   };
 

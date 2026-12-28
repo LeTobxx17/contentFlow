@@ -23,5 +23,9 @@ export interface AuthContextType {
     password: string
   ) => Promise<boolean>;
 
+  updateProfile: (
+    fullName: string
+  ) => Promise<AppUser>;
+
   logout: () => Promise<void>;
 }

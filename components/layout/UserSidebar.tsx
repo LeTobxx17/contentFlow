@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -11,7 +10,11 @@ import {
   CalendarDays,
   FolderOpen,
   Megaphone,
+  Target,
+  Layers3,
   Settings,
+  Send,
+  FileStack,
   X,
 } from "lucide-react";
 
@@ -23,6 +26,7 @@ const navigation = [
       { label: "Create Content", href: "/create", icon: Sparkles },
       { label: "Content Library", href: "/library", icon: FileText },
       { label: "Content Ideas", href: "/ideas", icon: Lightbulb },
+      { label: "Templates", href: "/templates", icon: FileStack },
     ],
   },
   {
@@ -31,6 +35,9 @@ const navigation = [
       { label: "Calendar", href: "/calendar", icon: CalendarDays },
       { label: "Campaigns", href: "/campaigns", icon: Megaphone },
       { label: "Brand Profile", href: "/brand", icon: FolderOpen },
+      { label: "Content Pillars", href: "/pillars", icon: Layers3 },
+      { label: "SEO", href: "/seo", icon: Target },
+      {label: "Publishing", href: "/publishing", icon: Send},
     ],
   },
 ];
@@ -72,7 +79,9 @@ export default function UserSidebar({
             <div className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = pathname === item.href;
+                const active =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
 
                 return (
                   <Link
@@ -81,7 +90,7 @@ export default function UserSidebar({
                     onClick={onClose}
                     className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
                       active
-                        ? "bg-white text-black font-medium"
+                        ? "bg-white font-medium text-black"
                         : "text-gray-400 hover:bg-gray-800 hover:text-white"
                     }`}
                   >

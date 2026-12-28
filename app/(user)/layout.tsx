@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import UserSidebar from "@/components/layout/UserSidebar";
@@ -13,6 +14,13 @@ export default function UserLayout({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  // CLOSE MOBILE SIDEBAR AFTER NAVIGATION
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   return (
     <ProtectedRoute allowedRole="Subscriber">
