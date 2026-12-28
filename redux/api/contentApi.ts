@@ -269,10 +269,12 @@ export const contentApi = baseApi.injectEndpoints({
       ContentListResponse,
       GetContentsParams | void
     >({
-      query: (params = {}) => ({
+      query: (params) => ({
         url: "/api/content",
         method: "GET",
-        params: params ?? {},
+        params: {
+          ...(params ?? {}),
+        },
       }),
 
       providesTags: (result) =>
@@ -357,10 +359,7 @@ export const contentApi = baseApi.injectEndpoints({
     // DELETE: /api/content/{id}
     // ======================================
 
-    deleteContent: builder.mutation<
-      { message: string },
-      string
-    >({
+    deleteContent: builder.mutation<{ message: string }, string>({
       query: (id) => ({
         url: `/api/content/${id}`,
         method: "DELETE",

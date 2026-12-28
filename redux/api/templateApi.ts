@@ -1,6 +1,10 @@
 
 import { baseApi } from "./baseApi";
 
+// ==========================================
+// REQUEST TYPES
+// ==========================================
+
 export interface TemplateRequest {
   name: string;
   description: string;
@@ -8,6 +12,10 @@ export interface TemplateRequest {
   templatePrompt: string;
   isPublic: boolean;
 }
+
+// ==========================================
+// RESPONSE TYPES
+// ==========================================
 
 export interface TemplateResponse {
   id: string;
@@ -23,18 +31,38 @@ export interface TemplateResponse {
   updatedAt: string;
 }
 
+// ==========================================
+// QUERY PARAMETERS
+// ==========================================
+
 export interface GetTemplatesParams {
   contentType?: string;
 }
 
+// ==========================================
+// TEMPLATE API
+// ==========================================
+
 export const templateApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getTemplates: builder.query<TemplateResponse[], GetTemplatesParams | void>({
+
+    // ======================================
+    // GET ALL TEMPLATES
+    // GET: /api/template
+    // ======================================
+
+    getTemplates: builder.query<
+      TemplateResponse[],
+      GetTemplatesParams | void
+    >({
       query: (params) => ({
         url: "/api/template",
         method: "GET",
-        params: params || undefined,
+        params: {
+          ...(params ?? {}),
+        },
       }),
+
       providesTags: (result) =>
         result
           ? [
@@ -42,29 +70,51 @@ export const templateApi = baseApi.injectEndpoints({
                 type: "ContentTemplate" as const,
                 id: template.id,
               })),
-              { type: "ContentTemplate", id: "LIST" },
+              { type: "ContentTemplate" as const, id: "LIST" },
             ]
-          : [{ type: "ContentTemplate", id: "LIST" }],
+          : [{ type: "ContentTemplate" as const, id: "LIST" }],
     }),
+
+    // ======================================
+    // GET SINGLE TEMPLATE
+    // GET: /api/template/{id}
+    // ======================================
 
     getTemplate: builder.query<TemplateResponse, string>({
       query: (id) => ({
         url: `/api/template/${id}`,
         method: "GET",
       }),
+
       providesTags: (_result, _error, id) => [
         { type: "ContentTemplate", id },
       ],
     }),
 
-    createTemplate: builder.mutation<TemplateResponse, TemplateRequest>({
+    // ======================================
+    // CREATE TEMPLATE
+    // POST: /api/template
+    // ======================================
+
+    createTemplate: builder.mutation<
+      TemplateResponse,
+      TemplateRequest
+    >({
       query: (data) => ({
         url: "/api/template",
         method: "POST",
         data,
       }),
-      invalidatesTags: [{ type: "ContentTemplate", id: "LIST" }],
+
+      invalidatesTags: [
+        { type: "ContentTemplate", id: "LIST" },
+      ],
     }),
+
+    // ======================================
+    // UPDATE TEMPLATE
+    // PUT: /api/template/{id}
+    // ======================================
 
     updateTemplate: builder.mutation<
       TemplateResponse,
@@ -75,11 +125,17 @@ export const templateApi = baseApi.injectEndpoints({
         method: "PUT",
         data,
       }),
+
       invalidatesTags: (_result, _error, { id }) => [
         { type: "ContentTemplate", id },
         { type: "ContentTemplate", id: "LIST" },
       ],
     }),
+
+    // ======================================
+    // UPDATE TEMPLATE STATUS
+    // PATCH: /api/template/{id}/status
+    // ======================================
 
     updateTemplateStatus: builder.mutation<
       TemplateResponse,
@@ -90,17 +146,24 @@ export const templateApi = baseApi.injectEndpoints({
         method: "PATCH",
         params: { isActive },
       }),
+
       invalidatesTags: (_result, _error, { id }) => [
         { type: "ContentTemplate", id },
         { type: "ContentTemplate", id: "LIST" },
       ],
     }),
 
+    // ======================================
+    // DELETE TEMPLATE
+    // DELETE: /api/template/{id}
+    // ======================================
+
     deleteTemplate: builder.mutation<void, string>({
       query: (id) => ({
         url: `/api/template/${id}`,
         method: "DELETE",
       }),
+
       invalidatesTags: (_result, _error, id) => [
         { type: "ContentTemplate", id },
         { type: "ContentTemplate", id: "LIST" },
@@ -108,6 +171,10 @@ export const templateApi = baseApi.injectEndpoints({
     }),
   }),
 });
+
+// ==========================================
+// EXPORTED HOOKS
+// ==========================================
 
 export const {
   useGetTemplatesQuery,

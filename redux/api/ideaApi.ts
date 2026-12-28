@@ -49,13 +49,21 @@ export interface GetIdeasParams {
 
 export const ideaApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+
+    // ======================================
     // GET ALL IDEAS
+    // GET: /api/idea
+    // ======================================
+
     getIdeas: builder.query<IdeaResponse[], GetIdeasParams | void>({
       query: (params) => ({
         url: "/api/idea",
         method: "GET",
-        params: params || undefined,
+        params: {
+          ...(params ?? {}),
+        },
       }),
+
       providesTags: (result) =>
         result
           ? [
@@ -68,28 +76,44 @@ export const ideaApi = baseApi.injectEndpoints({
           : [{ type: "ContentIdea" as const, id: "LIST" }],
     }),
 
+    // ======================================
     // GET SINGLE IDEA
+    // GET: /api/idea/{id}
+    // ======================================
+
     getIdea: builder.query<IdeaResponse, string>({
       query: (id) => ({
         url: `/api/idea/${id}`,
         method: "GET",
       }),
+
       providesTags: (_result, _error, id) => [
         { type: "ContentIdea", id },
       ],
     }),
 
+    // ======================================
     // CREATE IDEA
+    // POST: /api/idea
+    // ======================================
+
     createIdea: builder.mutation<IdeaResponse, IdeaRequest>({
       query: (data) => ({
         url: "/api/idea",
         method: "POST",
         data,
       }),
-      invalidatesTags: [{ type: "ContentIdea", id: "LIST" }],
+
+      invalidatesTags: [
+        { type: "ContentIdea", id: "LIST" },
+      ],
     }),
 
+    // ======================================
     // UPDATE IDEA
+    // PUT: /api/idea/{id}
+    // ======================================
+
     updateIdea: builder.mutation<
       IdeaResponse,
       { id: string; data: IdeaRequest }
@@ -99,13 +123,18 @@ export const ideaApi = baseApi.injectEndpoints({
         method: "PUT",
         data,
       }),
+
       invalidatesTags: (_result, _error, { id }) => [
         { type: "ContentIdea", id },
         { type: "ContentIdea", id: "LIST" },
       ],
     }),
 
+    // ======================================
     // MARK IDEA AS USED / UNUSED
+    // PATCH: /api/idea/{id}/status
+    // ======================================
+
     updateIdeaStatus: builder.mutation<
       IdeaResponse,
       { id: string; data: UpdateIdeaStatusRequest }
@@ -115,13 +144,18 @@ export const ideaApi = baseApi.injectEndpoints({
         method: "PATCH",
         data,
       }),
+
       invalidatesTags: (_result, _error, { id }) => [
         { type: "ContentIdea", id },
         { type: "ContentIdea", id: "LIST" },
       ],
     }),
 
+    // ======================================
     // DELETE IDEA
+    // DELETE: /api/idea/{id}
+    // ======================================
+
     deleteIdea: builder.mutation<
       { message: string },
       string
@@ -130,6 +164,7 @@ export const ideaApi = baseApi.injectEndpoints({
         url: `/api/idea/${id}`,
         method: "DELETE",
       }),
+
       invalidatesTags: (_result, _error, id) => [
         { type: "ContentIdea", id },
         { type: "ContentIdea", id: "LIST" },
