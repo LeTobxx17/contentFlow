@@ -11,14 +11,17 @@ import {
   Trash2,
   ExternalLink,
   X,
-  Instagram,
-  Youtube,
-  Linkedin,
   Globe,
   Loader2,
   UsersRound,
   RefreshCw,
 } from "lucide-react";
+
+import {
+  FaInstagram,
+  FaYoutube,
+  FaLinkedin,
+} from "react-icons/fa";
 
 import {
   useGetCreatorsQuery,
@@ -71,9 +74,9 @@ function formatFollowers(count?: number | null) {
 function getPlatformIcon(platform: string) {
   const value = platform.toLowerCase();
 
-  if (value.includes("instagram")) return Instagram;
-  if (value.includes("youtube")) return Youtube;
-  if (value.includes("linkedin")) return Linkedin;
+  if (value.includes("instagram")) return FaInstagram;
+  if (value.includes("youtube")) return FaYoutube;
+  if (value.includes("linkedin")) return FaLinkedin;
 
   return Globe;
 }
@@ -105,6 +108,7 @@ function getErrorMessage(error: unknown) {
 
 export default function CreatorsPage() {
   // DATA
+
   const {
     data: creators = [],
     isLoading,
@@ -114,6 +118,7 @@ export default function CreatorsPage() {
   } = useGetCreatorsQuery(undefined);
 
   // MUTATIONS
+
   const [createCreator, { isLoading: creating }] =
     useCreateCreatorMutation();
 
@@ -124,6 +129,7 @@ export default function CreatorsPage() {
     useDeleteCreatorMutation();
 
   // STATE
+
   const [search, setSearch] = useState("");
   const [selectedPlatform, setSelectedPlatform] = useState("All");
   const [modalOpen, setModalOpen] = useState(false);
@@ -257,7 +263,9 @@ export default function CreatorsPage() {
   // SAVE CREATOR
   // ==========================================
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     setFormError("");
@@ -282,7 +290,8 @@ export default function CreatorsPage() {
 
     if (
       followerCount !== null &&
-      (!Number.isInteger(followerCount) || followerCount < 0)
+      (!Number.isInteger(followerCount) ||
+        followerCount < 0)
     ) {
       setFormError(
         "Follower count must be a valid non-negative whole number."
@@ -307,11 +316,15 @@ export default function CreatorsPage() {
           data: request,
         }).unwrap();
 
-        setSuccessMessage("Creator updated successfully.");
+        setSuccessMessage(
+          "Creator updated successfully."
+        );
       } else {
         await createCreator(request).unwrap();
 
-        setSuccessMessage("Creator added successfully.");
+        setSuccessMessage(
+          "Creator added successfully."
+        );
       }
 
       setModalOpen(false);
@@ -516,7 +529,9 @@ export default function CreatorsPage() {
             <input
               type="text"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
               placeholder="Search creators, usernames or niches..."
               className="w-full rounded-lg border border-gray-200 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-gray-400"
             />
