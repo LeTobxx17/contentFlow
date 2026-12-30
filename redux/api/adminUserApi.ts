@@ -1,4 +1,9 @@
+
 import { baseApi } from "./baseApi";
+
+// ==========================================
+// TYPES
+// ==========================================
 
 export interface AdminUser {
   id: string;
@@ -25,65 +30,105 @@ export interface AdminUserMessage {
   message: string;
 }
 
+// ==========================================
+// ADMIN USER API
+// ==========================================
+
 export const adminUserApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    // Get all registered users
+
+    // ======================================
+    // GET ALL REGISTERED USERS
+    // GET /api/admin/users
+    // ======================================
+
     getAdminUsers: builder.query<AdminUser[], void>({
       query: () => ({
-        url: "/admin/users",
+        url: "/api/admin/users",
         method: "GET",
       }),
       providesTags: ["AdminUser"],
     }),
 
-    // Get a single user
+    // ======================================
+    // GET SINGLE USER
+    // GET /api/admin/users/{userId}
+    // ======================================
+
     getAdminUser: builder.query<AdminUser, string>({
       query: (userId) => ({
-        url: `/admin/users/${userId}`,
+        url: `/api/admin/users/${userId}`,
         method: "GET",
       }),
       providesTags: ["AdminUser"],
     }),
 
-    // Update user's full name
+    // ======================================
+    // UPDATE USER DETAILS
+    // PUT /api/admin/users/{userId}
+    // ======================================
+
     updateAdminUser: builder.mutation<
       AdminUser,
-      { userId: string; request: UpdateAdminUserRequest }
+      {
+        userId: string;
+        request: UpdateAdminUserRequest;
+      }
     >({
       query: ({ userId, request }) => ({
-        url: `/admin/users/${userId}`,
+        url: `/api/admin/users/${userId}`,
         method: "PUT",
         data: request,
       }),
       invalidatesTags: ["AdminUser"],
     }),
 
-    // Update user's role
+    // ======================================
+    // UPDATE USER ROLE
+    // PUT /api/admin/users/{userId}/role
+    // ======================================
+
     updateAdminUserRole: builder.mutation<
       AdminUser,
-      { userId: string; request: UpdateAdminUserRoleRequest }
+      {
+        userId: string;
+        request: UpdateAdminUserRoleRequest;
+      }
     >({
       query: ({ userId, request }) => ({
-        url: `/admin/users/${userId}/role`,
+        url: `/api/admin/users/${userId}/role`,
         method: "PUT",
         data: request,
       }),
       invalidatesTags: ["AdminUser"],
     }),
 
-    // Activate or deactivate a user
+    // ======================================
+    // ACTIVATE / DEACTIVATE USER
+    // PUT /api/admin/users/{userId}/status
+    // ======================================
+
     updateAdminUserStatus: builder.mutation<
       AdminUserMessage,
-      { userId: string; isActive: boolean }
+      {
+        userId: string;
+        isActive: boolean;
+      }
     >({
       query: ({ userId, isActive }) => ({
-        url: `/admin/users/${userId}/status?isActive=${isActive}`,
+        url: `/api/admin/users/${userId}/status`,
         method: "PUT",
+        params: { isActive },
       }),
       invalidatesTags: ["AdminUser"],
     }),
+
   }),
 });
+
+// ==========================================
+// GENERATED HOOKS
+// ==========================================
 
 export const {
   useGetAdminUsersQuery,
