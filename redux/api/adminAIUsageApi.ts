@@ -24,7 +24,7 @@ export const adminAIUsageApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getAdminAIUsage: builder.query<AdminAIUsage[], void>({
       query: () => ({
-        url: "/admin/ai-usage",
+        url: "/api/admin/ai-usage",
         method: "GET",
       }),
       providesTags: ["AdminAIUsage"],
