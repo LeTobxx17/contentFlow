@@ -1,3 +1,4 @@
+
 import { baseApi } from "./baseApi";
 
 export interface AdminActivity {
@@ -17,7 +18,7 @@ export const adminActivityApi = baseApi.injectEndpoints({
     // Get all admin activities
     getAdminActivities: builder.query<AdminActivity[], void>({
       query: () => ({
-        url: "/admin/activities",
+        url: "/api/admin/activities",
         method: "GET",
       }),
       providesTags: ["AdminActivity"],
@@ -26,7 +27,7 @@ export const adminActivityApi = baseApi.injectEndpoints({
     // Get activities for a specific administrator
     getAdminActivitiesByUser: builder.query<AdminActivity[], string>({
       query: (adminUserId) => ({
-        url: `/admin/activities/admin/${adminUserId}`,
+        url: `/api/admin/activities/admin/${adminUserId}`,
         method: "GET",
       }),
       providesTags: ["AdminActivity"],
