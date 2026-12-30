@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -16,6 +17,11 @@ import {
   Send,
   FileStack,
   X,
+  Activity,
+  Users,
+  BookOpen,
+  ClipboardList,
+  WandSparkles,
 } from "lucide-react";
 
 const navigation = [
@@ -37,7 +43,29 @@ const navigation = [
       { label: "Brand Profile", href: "/brand", icon: FolderOpen },
       { label: "Content Pillars", href: "/pillars", icon: Layers3 },
       { label: "SEO", href: "/seo", icon: Target },
-      {label: "Publishing", href: "/publishing", icon: Send},
+      { label: "Publishing", href: "/publishing", icon: Send },
+      { label: "AI Usage", href: "/dashboard/usage", icon: Activity },
+    ],
+  },
+  {
+    title: "INTELLIGENCE",
+    items: [
+      { label: "Creators", href: "/creators", icon: Users },
+      {
+        label: "Content Samples",
+        href: "/creators/samples",
+        icon: BookOpen,
+      },
+      {
+        label: "Creator Analysis",
+        href: "/creators/analyses",
+        icon: ClipboardList,
+      },
+      {
+        label: "Style Guides",
+        href: "/creators/style-guides",
+        icon: WandSparkles,
+      },
     ],
   },
 ];
@@ -59,16 +87,22 @@ export default function UserSidebar({
         mobileOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
+      {/* LOGO */}
       <div className="flex h-20 items-center justify-between border-b border-gray-800 px-6">
         <Link href="/dashboard" className="text-xl font-bold tracking-tight">
           ContentFlow<span className="text-gray-500">.</span>
         </Link>
 
-        <button onClick={onClose} className="lg:hidden">
+        <button
+          onClick={onClose}
+          className="lg:hidden"
+          aria-label="Close sidebar"
+        >
           <X size={20} />
         </button>
       </div>
 
+      {/* NAVIGATION */}
       <nav className="flex-1 space-y-8 overflow-y-auto px-4 py-8">
         {navigation.map((group) => (
           <div key={group.title}>
@@ -79,6 +113,7 @@ export default function UserSidebar({
             <div className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
+
                 const active =
                   pathname === item.href ||
                   pathname.startsWith(`${item.href}/`);
@@ -104,11 +139,14 @@ export default function UserSidebar({
         ))}
       </nav>
 
+      {/* SETTINGS */}
       <div className="border-t border-gray-800 p-4">
         <Link
           href="/settings"
+          onClick={onClose}
           className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
-            pathname === "/settings"
+            pathname === "/settings" ||
+            pathname.startsWith("/settings/")
               ? "bg-white text-black"
               : "text-gray-400 hover:bg-gray-800 hover:text-white"
           }`}

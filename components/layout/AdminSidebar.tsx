@@ -21,6 +21,7 @@ const navigation = [
       { label: "Users", href: "/admin/users", icon: Users },
       { label: "Subscriptions", href: "/admin/subscriptions", icon: CreditCard },
       { label: "AI Usage", href: "/admin/usage", icon: Activity },
+      {label: "Activities", href: "/admin/activities",icon: Activity},
     ],
   },
 ];

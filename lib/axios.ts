@@ -24,35 +24,22 @@ api.interceptors.request.use(async (config) => {
 
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`;
+  } else {
+    delete config.headers.Authorization;
   }
 
   return config;
 });
 
-// HANDLE BACKEND AUTHENTICATION FAILURES
-
-let isSigningOut = false;
+// HANDLE BACKEND ERRORS
 
 api.interceptors.response.use(
   (response) => response,
 
-  async (error) => {
-    const status = error.response?.status;
-
-    if (
-      (status === 401 || status === 403) &&
-      !isSigningOut
-    ) {
-      isSigningOut = true;
-
-      try {
-        const supabase = createClient();
-
-        await supabase.auth.signOut();
-      } finally {
-        isSigningOut = false;
-      }
-    }
+  (error) => {
+    // Do not automatically sign out users here.
+    // A 401 or 403 should be handled by the relevant page
+    // or authentication flow.
 
     return Promise.reject(error);
   }

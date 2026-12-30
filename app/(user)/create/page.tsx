@@ -17,6 +17,8 @@ import {
   Globe,
   ShoppingBag,
   X,
+  WandSparkles,
+  BookOpen,
 } from "lucide-react";
 
 import {
@@ -26,6 +28,10 @@ import {
 
 import { useGetContentPillarsQuery } from "@/redux/api/brandApi";
 import { useUpdateIdeaStatusMutation } from "@/redux/api/ideaApi";
+
+import {
+  useGetCreatorStyleGuidesQuery,
+} from "@/redux/api/creatorStyleGuideApi";
 
 const contentTypes = [
   {
@@ -69,10 +75,10 @@ const contentTypes = [
 function CreateContentForm() {
   const searchParams = useSearchParams();
 
-  // Idea integration
+  // IDEA INTEGRATION
   const ideaId = searchParams.get("ideaId");
 
-  // Template integration
+  // TEMPLATE INTEGRATION
   const templateId = searchParams.get("templateId");
   const templateName = searchParams.get("title");
   const templateContentType = searchParams.get("contentType");
@@ -105,9 +111,17 @@ function CreateContentForm() {
     searchParams.get("contentPillarId") || ""
   );
 
+  // CREATOR STYLE GUIDE SELECTION
+  const [selectedStyleGuideIds, setSelectedStyleGuideIds] =
+    useState<string[]>([]);
+
+  // GENERATED CONTENT
   const [generatedContent, setGeneratedContent] = useState("");
   const [generatedTitle, setGeneratedTitle] = useState("");
   const [contentId, setContentId] = useState<string | null>(null);
+
+  const [appliedStyleGuideNames, setAppliedStyleGuideNames] =
+    useState<string[]>([]);
 
   const [copied, setCopied] = useState(false);
   const [ideaMarkedUsed, setIdeaMarkedUsed] = useState(false);
@@ -128,6 +142,21 @@ function CreateContentForm() {
     isError: pillarsError,
   } = useGetContentPillarsQuery();
 
+  // CREATOR STYLE GUIDES
+  const {
+    data: styleGuides = [],
+    isLoading: styleGuidesLoading,
+    isError: styleGuidesError,
+  } = useGetCreatorStyleGuidesQuery();
+
+  const activeStyleGuides = styleGuides.filter(
+    (guide) => guide.isActive
+  );
+
+  const selectedActiveStyleGuideIds = selectedStyleGuideIds.filter(
+    (id) => activeStyleGuides.some((guide) => guide.id === id)
+  );
+
   const selectedContentType = contentTypes.find(
     (type) => type.name === contentType
   );
@@ -135,6 +164,26 @@ function CreateContentForm() {
   const activePillars = pillars.filter(
     (pillar) => pillar.isActive
   );
+
+  const toggleStyleGuide = (guideId: string) => {
+    setSelectedStyleGuideIds((previous) => {
+      if (previous.includes(guideId)) {
+        return previous.filter((id) => id !== guideId);
+      }
+
+      if (previous.length >= 3) {
+        setGenerationError(
+          "You can select a maximum of 3 creator style guides."
+        );
+
+        return previous;
+      }
+
+      setGenerationError("");
+
+      return [...previous, guideId];
+    });
+  };
 
   const getErrorMessage = () => {
     if (!error) return "";
@@ -179,6 +228,7 @@ function CreateContentForm() {
     setGeneratedContent("");
     setGeneratedTitle("");
     setContentId(null);
+    setAppliedStyleGuideNames([]);
 
     try {
       const result = await generateContent({
@@ -198,12 +248,20 @@ function CreateContentForm() {
         additionalKeywordIds: [],
         additionalKeywords: [],
 
+        // SELECTED CREATOR STYLE GUIDES
+        creatorStyleGuideIds: selectedActiveStyleGuideIds,
+
         saveAsDraft: true,
       }).unwrap();
 
       setGeneratedContent(result.generatedContent);
       setGeneratedTitle(result.title);
       setContentId(result.contentId ?? null);
+
+      // GUIDES ACTUALLY APPLIED BY THE BACKEND
+      setAppliedStyleGuideNames(
+        result.appliedCreatorStyleGuideNames ?? []
+      );
 
       if (result.isSaved && result.contentId) {
         setGenerationSuccess(
@@ -215,7 +273,7 @@ function CreateContentForm() {
         );
       }
 
-      // Mark the original idea as used only after successful saving.
+      // MARK ORIGINAL IDEA AS USED ONLY AFTER SUCCESSFUL SAVING
       if (
         ideaId &&
         result.isSaved &&
@@ -249,6 +307,7 @@ function CreateContentForm() {
       setGeneratedContent("");
       setGeneratedTitle("");
       setContentId(null);
+      setAppliedStyleGuideNames([]);
     }
   };
 
@@ -277,6 +336,7 @@ function CreateContentForm() {
     setGenerationSuccess("");
     setGenerationError("");
     setIdeaStatusMessage("");
+    setAppliedStyleGuideNames([]);
   };
 
   return (
@@ -318,6 +378,7 @@ function CreateContentForm() {
           <h2 className="text-sm font-semibold text-gray-900">
             Choose content type
           </h2>
+
           <p className="mt-1 text-xs text-gray-500">
             Select the format you want AI to create.
           </p>
@@ -444,7 +505,7 @@ function CreateContentForm() {
               )}
           </div>
 
-          {/* TONE */}
+          {/* WRITING TONE */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-800">
               Writing tone
@@ -463,6 +524,138 @@ function CreateContentForm() {
               <option>Authoritative</option>
               <option>Storytelling</option>
             </select>
+          </div>
+
+          {/* CREATOR STYLE GUIDES */}
+          <div className="border-t border-gray-100 pt-6">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+                  <WandSparkles size={17} />
+                  Creator writing inspiration
+                </label>
+
+                <p className="mt-1 text-xs leading-5 text-gray-500">
+                  Apply writing techniques from your saved creator analyses
+                  while keeping your own brand voice.
+                </p>
+              </div>
+
+              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
+                {selectedActiveStyleGuideIds.length}/3 selected
+              </span>
+            </div>
+
+            {styleGuidesLoading ? (
+              <div className="flex items-center gap-2 rounded-lg bg-gray-50 p-4 text-sm text-gray-500">
+                <Loader2 size={16} className="animate-spin" />
+                Loading your style guides...
+              </div>
+            ) : styleGuidesError ? (
+              <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+                Unable to load creator style guides.
+              </div>
+            ) : activeStyleGuides.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-5 text-center">
+                <BookOpen className="mx-auto text-gray-400" size={24} />
+
+                <p className="mt-3 text-sm font-medium text-gray-800">
+                  No active style guides available
+                </p>
+
+                <p className="mt-1 text-xs leading-5 text-gray-500">
+                  Analyse a creator and save a style guide before using
+                  creator writing inspiration here.
+                </p>
+
+                <a
+                  href="/creators/style-guides"
+                  className="mt-3 inline-flex text-xs font-semibold text-gray-800 underline underline-offset-4 hover:text-black"
+                >
+                  Manage style guides
+                </a>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {activeStyleGuides.map((guide) => {
+                  const selected = selectedStyleGuideIds.includes(
+                    guide.id
+                  );
+
+                  const selectionLimitReached =
+                    selectedActiveStyleGuideIds.length >= 3 &&
+                    !selected;
+
+                  return (
+                    <button
+                      key={guide.id}
+                      type="button"
+                      disabled={selectionLimitReached}
+                      onClick={() => toggleStyleGuide(guide.id)}
+                      className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left transition ${
+                        selected
+                          ? "border-black bg-gray-50 ring-1 ring-black"
+                          : "border-gray-200 bg-white hover:border-gray-400"
+                      } ${
+                        selectionLimitReached
+                          ? "cursor-not-allowed opacity-50"
+                          : ""
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                          selected
+                            ? "border-black bg-black text-white"
+                            : "border-gray-300 bg-white"
+                        }`}
+                      >
+                        {selected && <Check size={13} />}
+                      </span>
+
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold text-gray-900">
+                          {guide.name}
+                        </span>
+
+                        <span className="mt-1 block text-xs text-gray-500">
+                          Based on {guide.creatorName}
+                        </span>
+
+                        {guide.description && (
+                          <span className="mt-2 block text-xs leading-5 text-gray-500">
+                            {guide.description}
+                          </span>
+                        )}
+
+                        <span className="mt-3 block text-xs text-gray-600">
+                          <span className="font-medium">Tone:</span>{" "}
+                          {guide.tone}
+                        </span>
+                      </span>
+
+                      {selected && (
+                        <span className="shrink-0 rounded-full bg-black px-2 py-1 text-[10px] font-medium text-white">
+                          Selected
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+
+                <p className="text-xs text-gray-400">
+                  Select up to 3 guides. Your brand voice and content
+                  instructions remain the priority. The AI uses these
+                  guides for inspiration, not imitation.
+                </p>
+
+                <a
+                  href="/creators/style-guides"
+                  className="inline-flex text-xs font-medium text-gray-700 underline underline-offset-4 hover:text-black"
+                >
+                  Manage your style guides
+                </a>
+              </div>
+            )}
           </div>
 
           {/* ADDITIONAL INSTRUCTIONS */}
@@ -488,6 +681,7 @@ function CreateContentForm() {
           {(generationError || error) && (
             <div className="flex items-start justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
               <span>{generationError || getErrorMessage()}</span>
+
               <button
                 type="button"
                 onClick={() => setGenerationError("")}
@@ -559,6 +753,31 @@ function CreateContentForm() {
           {generationSuccess && (
             <div className="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-xs text-green-700">
               {generationSuccess}
+            </div>
+          )}
+
+          {/* APPLIED CREATOR STYLE GUIDES */}
+          {appliedStyleGuideNames.length > 0 && (
+            <div className="mb-5 rounded-xl border border-purple-100 bg-purple-50/50 p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+                <WandSparkles size={16} />
+                Writing inspiration applied
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                {appliedStyleGuideNames.map((name, index) => (
+                  <span
+                    key={`${name}-${index}`}
+                    className="rounded-full border border-purple-100 bg-white px-3 py-1.5 text-xs font-medium text-purple-800"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+
+              <p className="mt-2 text-xs text-gray-500">
+                These guides provided writing inspiration for this content.
+              </p>
             </div>
           )}
 

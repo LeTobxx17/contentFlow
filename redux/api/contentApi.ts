@@ -51,6 +51,9 @@ export interface GenerateContentRequest {
   contentPillarId?: string | null;
   campaignId?: string | null;
 
+  // CREATOR STYLE GUIDES
+  creatorStyleGuideIds: string[];
+
   saveAsDraft: boolean;
 }
 
@@ -77,6 +80,10 @@ export interface GenerateContentResponse {
   language: string | null;
 
   targetKeyword: string | null;
+
+  // CREATOR STYLE GUIDES APPLIED
+  appliedCreatorStyleGuideIds: string[];
+  appliedCreatorStyleGuideNames: string[];
 
   model: string;
 
