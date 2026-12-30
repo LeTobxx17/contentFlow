@@ -21,7 +21,7 @@ export const adminSettingsApi = baseApi.injectEndpoints({
     // Get all settings
     getAdminSettings: builder.query<SystemSetting[], void>({
       query: () => ({
-        url: "/admin/settings",
+        url: "/api/admin/settings",
         method: "GET",
       }),
       providesTags: ["AdminSetting"],
@@ -30,7 +30,7 @@ export const adminSettingsApi = baseApi.injectEndpoints({
     // Get one setting
     getAdminSetting: builder.query<SystemSetting, string>({
       query: (id) => ({
-        url: `/admin/settings/${id}`,
+        url: `/api/admin/settings/${id}`,
         method: "GET",
       }),
       providesTags: ["AdminSetting"],
@@ -42,7 +42,7 @@ export const adminSettingsApi = baseApi.injectEndpoints({
       SystemSettingRequest
     >({
       query: (data) => ({
-        url: "/admin/settings",
+        url: "/api/admin/settings",
         method: "POST",
         data,
       }),
@@ -55,7 +55,7 @@ export const adminSettingsApi = baseApi.injectEndpoints({
       { id: string; data: SystemSettingRequest }
     >({
       query: ({ id, data }) => ({
-        url: `/admin/settings/${id}`,
+        url: `/api/admin/settings/${id}`,
         method: "PUT",
         data,
       }),
@@ -68,7 +68,7 @@ export const adminSettingsApi = baseApi.injectEndpoints({
       string
     >({
       query: (id) => ({
-        url: `/admin/settings/${id}`,
+        url: `/api/admin/settings/${id}`,
         method: "DELETE",
       }),
       invalidatesTags: ["AdminSetting"],
