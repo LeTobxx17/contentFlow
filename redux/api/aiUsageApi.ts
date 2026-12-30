@@ -19,7 +19,7 @@ export const aiUsageApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getAIUsageHistory: builder.query<AIUsage[], void>({
       query: () => ({
-        url: "/ai/usage",
+        url: "/api/AI/usage",
         method: "GET",
       }),
       providesTags: ["AIUsage"],
