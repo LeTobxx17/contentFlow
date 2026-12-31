@@ -90,7 +90,7 @@ export default function UserSidebar({
       {/* LOGO */}
       <div className="flex h-20 items-center justify-between border-b border-gray-800 px-6">
         <Link href="/dashboard" className="text-xl font-bold tracking-tight">
-          ContentFlow<span className="text-gray-500">.</span>
+          Julesora<span className="text-gray-500">™.</span>
         </Link>
 
         <button
