@@ -8,7 +8,6 @@ import {
   Layers3,
   ChartNoAxesCombined,
   Check,
-  Command,
   FileText,
   Plus,
   MoreHorizontal,
@@ -18,9 +17,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "ContentFlow | AI Content Creation & Management Platform",
+  title: "Julesora™ | AI Content Creation & Management Platform",
   description:
-    "Create, organise and manage better content with AI. ContentFlow brings AI content creation, brand intelligence, content planning and content management into one workspace.",
+    "Create, organise and manage better content with AI. Julesora brings AI content creation, brand intelligence, content planning and content management into one workspace.",
   keywords: [
     "AI content creation",
     "AI writing platform",
@@ -30,19 +29,19 @@ export const metadata: Metadata = {
     "brand voice management",
     "social media content creation",
     "content strategy platform",
-    "ContentFlow",
+    "Julesora",
   ],
-  applicationName: "ContentFlow",
+  applicationName: "Julesora",
   openGraph: {
-    title: "ContentFlow | Create Better Content with AI",
+    title: "Julesora™ | Create Better Content with AI",
     description:
       "Your ideas, brand voice and content workflow. All in one intelligent workspace.",
-    siteName: "ContentFlow",
+    siteName: "Julesora",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ContentFlow | AI Content Creation & Management",
+    title: "Julesora™ | AI Content Creation & Management",
     description:
       "Create, organise and manage your content with AI in one workspace.",
   },
@@ -140,12 +139,10 @@ export default function HomePage() {
           aria-label="Main navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10"
         >
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8F36A] text-[#151710]">
-              <Command size={20} strokeWidth={2.5} />
-            </span>
+          <Link href="/" className="flex items-center">
             <span className="text-xl font-bold tracking-tight">
-              ContentFlow<span className="text-[#536B00]">.</span>
+              Julesora<span className="align-super text-[10px] font-semibold">™</span>
+              <span className="text-[#536B00]">.</span>
             </span>
           </Link>
 
@@ -200,7 +197,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#666B60] sm:text-lg">
-            From the first idea to your finished content, ContentFlow helps
+            From the first idea to your finished content, Julesora helps
             you create with AI, maintain your brand voice and manage your
             entire content workflow in one place.
           </p>
@@ -238,16 +235,17 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
       {/* Dashboard Preview */}
       <section className="px-6 pb-24 lg:px-10">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-[#E8EAE3] bg-white shadow-[0_25px_80px_-30px_rgba(0,0,0,0.16)]">
           {/* Dashboard Header */}
           <div className="flex items-center justify-between border-b border-[#E8EAE3] px-5 py-4">
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#D8F36A] text-[#151710]">
-                <Command size={17} />
+            <div className="flex items-center">
+              <span className="text-sm font-bold tracking-tight">
+                Julesora<span className="align-super text-[8px] font-semibold">™</span>
+                <span className="text-[#536B00]">.</span>
               </span>
-              <span className="text-sm font-bold">ContentFlow</span>
             </div>
 
             <div className="flex items-center gap-3">
@@ -490,6 +488,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
       {/* Workflow */}
       <section
         id="workflow"
@@ -511,7 +510,7 @@ export default function HomePage() {
 
             <p className="mt-5 max-w-md text-base leading-8 text-[#666B60]">
               A good content strategy should not feel complicated.
-              ContentFlow gives you a clear process to create, organise
+              Julesora gives you a clear process to create, organise
               and manage content that represents your brand.
             </p>
 
@@ -558,7 +557,7 @@ export default function HomePage() {
           <div>
             <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#536B00]">
               <span className="h-2 w-2 rounded-full bg-[#D8F36A]" />
-              Why ContentFlow
+              Why Julesora
             </div>
 
             <h2 className="text-4xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">
@@ -572,7 +571,7 @@ export default function HomePage() {
             </p>
 
             <p className="mt-4 text-base leading-8 text-[#666B60]">
-              ContentFlow brings these pieces together, helping
+              Julesora brings these pieces together, helping
               individuals, creators and businesses spend less time
               managing scattered work and more time creating meaningful
               content.
@@ -703,12 +702,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-10 md:flex-row">
             <div className="max-w-sm">
-              <Link href="/" className="flex w-fit items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8F36A] text-[#151710]">
-                  <Command size={20} strokeWidth={2.5} />
-                </span>
+              <Link href="/" className="flex w-fit items-center">
                 <span className="text-xl font-bold tracking-tight">
-                  ContentFlow<span className="text-[#536B00]">.</span>
+                  Julesora<span className="align-super text-[10px] font-semibold">™</span>
+                  <span className="text-[#536B00]">.</span>
                 </span>
               </Link>
 
@@ -753,7 +750,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[#E8EAE3] pt-6 text-xs text-[#999D92] sm:flex-row">
-            <p>© 2026 ContentFlow. All rights reserved.</p>
+            <p>© 2026 Julesora. All rights reserved.</p>
             <p>Built for better content.</p>
           </div>
         </div>
