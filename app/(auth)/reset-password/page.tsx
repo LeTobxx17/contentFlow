@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Command,
   Eye,
   EyeOff,
   LockKeyhole,
@@ -27,7 +26,9 @@ export default function ResetPasswordPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleUpdatePassword = async (e: React.FormEvent) => {
+  const handleUpdatePassword = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
     setError("");
@@ -78,13 +79,10 @@ export default function ResetPasswordPage() {
       style={{ fontFamily: 'Aptos, "Segoe UI", sans-serif' }}
     >
       {/* Brand */}
-      <Link href="/" className="inline-flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D8F36A] text-[#111111]">
-          <Command size={21} strokeWidth={2.5} />
-        </div>
-
+      <Link href="/" className="inline-flex items-center">
         <span className="text-2xl font-bold tracking-tight text-[#111111]">
-          ContentFlow<span className="text-[#A5C83C]">.</span>
+          Julesora<span className="align-super text-[10px] font-semibold">™</span>
+          <span className="text-[#536B00]">.</span>
         </span>
       </Link>
 
@@ -102,7 +100,7 @@ export default function ResetPasswordPage() {
         </h1>
 
         <p className="mt-3 text-sm leading-6 text-[#777D70]">
-          Choose a strong password to secure your ContentFlow account.
+          Choose a strong password to secure your Julesora account.
           Make sure it's at least 8 characters long.
         </p>
       </div>
@@ -129,6 +127,7 @@ export default function ResetPasswordPage() {
               type={showPassword ? "text" : "password"}
               required
               minLength={8}
+              autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter new password"
@@ -169,6 +168,7 @@ export default function ResetPasswordPage() {
               id="confirmPassword"
               type={showConfirmPassword ? "text" : "password"}
               required
+              autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
@@ -198,14 +198,20 @@ export default function ResetPasswordPage() {
 
         {/* Error */}
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4">
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 p-4"
+          >
             <p className="text-sm leading-5 text-red-600">{error}</p>
           </div>
         )}
 
         {/* Success */}
         {message && (
-          <div className="flex items-start gap-3 rounded-xl border border-[#DCE9B6] bg-[#F5F9E9] p-4">
+          <div
+            role="status"
+            className="flex items-start gap-3 rounded-xl border border-[#DCE9B6] bg-[#F5F9E9] p-4"
+          >
             <CheckCircle2
               size={19}
               className="mt-0.5 shrink-0 text-[#718D19]"
@@ -244,7 +250,7 @@ export default function ResetPasswordPage() {
 
       {/* Footer */}
       <p className="mt-14 text-center text-xs text-[#999E92]">
-        © 2026 ContentFlow. All rights reserved.
+        © 2026 Julesora. All rights reserved.
       </p>
     </div>
   );
