@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  Command,
   Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -25,7 +24,7 @@ export default function RegisterPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleRegister = async (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setError("");
@@ -54,8 +53,6 @@ export default function RegisterPage() {
         router.replace("/dashboard");
       }
     } catch (err: unknown) {
-      console.error("Registration error:", err);
-
       const message =
         err instanceof Error
           ? err.message
@@ -71,13 +68,10 @@ export default function RegisterPage() {
     <div className="w-full max-w-md text-[#111111]">
       {/* Brand */}
       <div className="mb-9">
-        <Link href="/" className="inline-flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D8F36A] text-[#151710]">
-            <Command size={21} strokeWidth={2.5} />
-          </span>
-
+        <Link href="/" className="inline-flex items-center">
           <span className="text-2xl font-bold tracking-tight">
-            ContentFlow<span className="text-[#536B00]">.</span>
+            Julesora<span className="align-super text-[10px] font-semibold">™</span>
+            <span className="text-[#536B00]">.</span>
           </span>
         </Link>
 
@@ -92,7 +86,7 @@ export default function RegisterPage() {
           </h1>
 
           <p className="mt-2 text-sm leading-6 text-[#777D70]">
-            Start building a smarter content workflow with ContentFlow.
+            Start building a smarter content workflow with Julesora.
           </p>
         </div>
       </div>
@@ -218,7 +212,7 @@ export default function RegisterPage() {
       </p>
 
       <p className="mt-10 text-center text-xs text-[#A5AA9D]">
-        © 2026 ContentFlow. All rights reserved.
+        © 2026 Julesora. All rights reserved.
       </p>
     </div>
   );
